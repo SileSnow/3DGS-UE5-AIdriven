@@ -61,4 +61,6 @@ python make_l5_spec.py --demo --count 180000 --out <tmp>/zeus_l5_demo
 5. PLY 约 **44.6 MB**，**不入库**；只留在 `<tmp>`，不要放进仓库或提交。
 6. 真实数据 `--bld` 需要的 `bld/t_*.bin.gz` 不在本仓库，由
    `prep/build_city23.py` 生成。
-7. 尚未加自动化单测（轴序/几何校验目前靠手跑）；属下一步 PR。
+7. 自动化单测已补：`test_zeus_l5.py`（10 条，覆盖坐标往返、地形插值、PLY 62 字段/字节数、sha256 可复现、m/cm 轴序）。
+8. **已知待确认**：`--unit cm` 时 `l5_scene.json` 的 `ue_import` 仍写 `{scale:100, axis_map:[x,z,y]}`，
+   但 PLY 已在 `write_ply` 内完成 ×100 与轴交换，消费方照此再转会二次缩放。待契约 owner 确认后修，当前不改语义。
