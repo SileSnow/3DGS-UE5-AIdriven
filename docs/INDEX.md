@@ -8,6 +8,7 @@
 |---|---|
 | [../README.md](../README.md) | 项目总览、架构、快速开始、验证结果摘要、数据策略 |
 | [QUICKSTART.md](QUICKSTART.md) | **从 0 跑通**：基线 / 演示 / 3DGS / UE5 / 常见坑 |
+| [USAGE_TEST_MANUAL.md](USAGE_TEST_MANUAL.md) | **使用与测试手册**：Scene Agent / LLM 调度 / UE5 / ZEUS 的命令、判据、证据路径、学长验收对照与录屏 SOP |
 | [RESULTS.md](RESULTS.md) | 全部量化结论与证据索引（可复核） |
 | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | **动手前必读**：规格/代码差异、文档漂移、环境限制 |
 | [GITHUB_ABOUT.md](GITHUB_ABOUT.md) | 仓库描述 / topics / 首次发布说明（上传用） |

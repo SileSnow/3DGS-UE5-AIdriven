@@ -133,6 +133,7 @@ python -m orchestrator.run_demo --agent-url http://127.0.0.1:8765 --scenario P1 
 全部文档见 **[docs/INDEX.md](docs/INDEX.md)**；常用入口：
 
 - [docs/QUICKSTART.md](docs/QUICKSTART.md)：从 0 跑通（基线、演示、3DGS、UE5、常见坑）
+- [docs/USAGE_TEST_MANUAL.md](docs/USAGE_TEST_MANUAL.md)：**使用与测试手册**（Scene Agent / LLM 调度 / UE5 / ZEUS 的命令、判据、证据与验收对照）
 - [docs/RESULTS.md](docs/RESULTS.md)：全部量化结论与证据位置（可复核）
 - [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)：已知问题、文档漂移、环境限制（先读再改）
 - [LLM 调度最终报告](llm_drone/docs/LLM调度无人机方案与验证报告.md)（含 DJI Mini SDK 代码级用法）

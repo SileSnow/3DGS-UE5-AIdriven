@@ -1,0 +1,886 @@
+{
+  "schema": "gaia.scene_smoke/v1",
+  "started_at": "2026-11-25T03:19:06+00:00",
+  "base_url": "http://127.0.0.1:8771",
+  "scene_id": "smoke_20261125_111906_0f22",
+  "steps": [
+    {
+      "name": "import_v0000",
+      "path": "/v1/scene/import",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "dataset": "synthetic_demo",
+        "origin_wgs84": {
+          "lat": 39.9042,
+          "lon": 116.4074,
+          "alt": 43
+        },
+        "license": {
+          "type": "self_captured",
+          "holder": "Huang Minghui",
+          "evidence_path": "LICENSE"
+        },
+        "elements": [
+          {
+            "object_id": "bldg_003",
+            "display_name": "3号楼",
+            "aliases": [
+              "三号楼"
+            ],
+            "class": "building",
+            "transform": {
+              "frame": "UE_LHS_Zup_cm",
+              "location_cm": [
+                12000,
+                -3400,
+                0
+              ]
+            },
+            "geometry": {
+              "kind": "mesh",
+              "bounds_local_cm": {
+                "min": [
+                  -500,
+                  -300,
+                  0
+                ],
+                "max": [
+                  500,
+                  300,
+                  1200
+                ]
+              }
+            },
+            "properties": {
+              "height_m": 12,
+              "floors": 3
+            },
+            "tags": [
+              "editable",
+              "demo"
+            ]
+          },
+          {
+            "object_id": "ground",
+            "display_name": "地面",
+            "class": "ground",
+            "transform": {
+              "frame": "UE_LHS_Zup_cm",
+              "location_cm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "geometry": {
+              "kind": "mesh"
+            },
+            "tags": [
+              "demo"
+            ]
+          },
+          {
+            "object_id": "tank_01",
+            "display_name": "1号罐",
+            "class": "tank",
+            "transform": {
+              "frame": "UE_LHS_Zup_cm",
+              "location_cm": [
+                3000,
+                2000,
+                0
+              ]
+            },
+            "geometry": {
+              "kind": "mesh"
+            },
+            "tags": [
+              "editable",
+              "demo"
+            ]
+          }
+        ],
+        "run_id": "smoke_20261125_111906_0f22",
+        "command_id": "smoke_20261125_111906_0f22-c1"
+      },
+      "response": {
+        "ok": true,
+        "scene_id": "smoke_20261125_111906_0f22",
+        "scene_version": 0,
+        "n_elements": 3,
+        "world": {
+          "coord_system": "UE_LHS_Zup_cm",
+          "ue_axis": "UE +X = East, UE +Y = South, UE +Z = Up (cm)",
+          "origin_wgs84": {
+            "lat": 39.9042,
+            "lon": 116.4074,
+            "alt": 43.0
+          },
+          "origin_source": "manifest_declared",
+          "units_linear": "cm",
+          "units_angular": "deg",
+          "up_axis": "Z",
+          "handedness": "left"
+        },
+        "assets": [],
+        "license_status": "declared",
+        "readonly": false,
+        "warnings": [],
+        "manifest_sha256": "4acc99617be6b41b39e787febdf38748db6783a15ae0b9e000dd44e7bb06653b",
+        "readback": "pass",
+        "audit_seq": 5
+      },
+      "pass": true
+    },
+    {
+      "name": "load_v0",
+      "path": "/v1/scene/load",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22"
+      },
+      "response": {
+        "ok": true,
+        "scene_id": "smoke_20261125_111906_0f22",
+        "scene_version": 0,
+        "n_elements": 3,
+        "world": {
+          "coord_system": "UE_LHS_Zup_cm",
+          "handedness": "left",
+          "origin_source": "manifest_declared",
+          "origin_wgs84": {
+            "alt": 43.0,
+            "lat": 39.9042,
+            "lon": 116.4074
+          },
+          "ue_axis": "UE +X = East, UE +Y = South, UE +Z = Up (cm)",
+          "units_angular": "deg",
+          "units_linear": "cm",
+          "up_axis": "Z"
+        },
+        "assets": [],
+        "license_status": "declared",
+        "readonly": false,
+        "warnings": [],
+        "manifest_sha256": "4acc99617be6b41b39e787febdf38748db6783a15ae0b9e000dd44e7bb06653b"
+      },
+      "pass": true
+    },
+    {
+      "name": "query_buildings",
+      "path": "/v1/scene/query",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "filter": {
+          "class": [
+            "building"
+          ]
+        },
+        "limit": 10
+      },
+      "response": {
+        "ok": true,
+        "n_total": 1,
+        "cursor": null,
+        "elements": [
+          {
+            "aliases": [
+              "三号楼"
+            ],
+            "class": "building",
+            "created_in_version": 0,
+            "display_name": "3号楼",
+            "geometry": {
+              "bounds_local_cm": {
+                "min": [
+                  -500.0,
+                  -300.0,
+                  0.0
+                ],
+                "max": [
+                  500.0,
+                  300.0,
+                  1200.0
+                ]
+              },
+              "kind": "mesh"
+            },
+            "last_modified_in_version": 0,
+            "locked": false,
+            "object_id": "bldg_003",
+            "parent_id": null,
+            "properties": {
+              "floors": 3,
+              "height_m": 12
+            },
+            "tags": [
+              "editable",
+              "demo"
+            ],
+            "transform": {
+              "frame": "UE_LHS_Zup_cm",
+              "location_cm": [
+                12000.0,
+                -3400.0,
+                0.0
+              ],
+              "rotation": {
+                "yaw_deg": 0.0,
+                "pitch_deg": 0.0,
+                "roll_deg": 0.0
+              },
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "get_bldg_003",
+      "path": "/v1/scene/get",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "object_id": "bldg_003"
+      },
+      "response": {
+        "ok": true,
+        "element": {
+          "aliases": [
+            "三号楼"
+          ],
+          "class": "building",
+          "created_in_version": 0,
+          "display_name": "3号楼",
+          "geometry": {
+            "bounds_local_cm": {
+              "min": [
+                -500.0,
+                -300.0,
+                0.0
+              ],
+              "max": [
+                500.0,
+                300.0,
+                1200.0
+              ]
+            },
+            "kind": "mesh"
+          },
+          "last_modified_in_version": 0,
+          "locked": false,
+          "object_id": "bldg_003",
+          "parent_id": null,
+          "properties": {
+            "floors": 3,
+            "height_m": 12
+          },
+          "tags": [
+            "editable",
+            "demo"
+          ],
+          "transform": {
+            "frame": "UE_LHS_Zup_cm",
+            "location_cm": [
+              12000.0,
+              -3400.0,
+              0.0
+            ],
+            "rotation": {
+              "yaw_deg": 0.0,
+              "pitch_deg": 0.0,
+              "roll_deg": 0.0
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "derived": {
+            "bounds_world_cm": {
+              "min": [
+                11500.0,
+                -3700.0,
+                0.0
+              ],
+              "max": [
+                12500.0,
+                -3100.0,
+                1200.0
+              ]
+            },
+            "wgs84_center": {
+              "lat": 39.904505426,
+              "lon": 116.408805225,
+              "alt_abs_m": 43.0
+            },
+            "children_ids": []
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "plan_move_east_5m",
+      "path": "/v1/scene/edit/plan",
+      "http_status": 200,
+      "request": {
+        "scene_ref": {
+          "scene_id": "smoke_20261125_111906_0f22",
+          "scene_version": 0,
+          "manifest_sha256": "4acc99617be6b41b39e787febdf38748db6783a15ae0b9e000dd44e7bb06653b"
+        },
+        "utterance": "把3号楼往东移5米"
+      },
+      "response": {
+        "ok": true,
+        "intent_id": "intent-786c5034155a",
+        "requires_confirm": true,
+        "intent": {
+          "scene_ref": {
+            "scene_id": "smoke_20261125_111906_0f22",
+            "scene_version": 0,
+            "manifest_sha256": "4acc99617be6b41b39e787febdf38748db6783a15ae0b9e000dd44e7bb06653b"
+          },
+          "ops": [
+            {
+              "op": "translate",
+              "targets": [
+                {
+                  "name": "3号楼"
+                }
+              ],
+              "params": {
+                "delta": [
+                  500.0,
+                  0.0,
+                  0.0
+                ],
+                "frame": "UE_LHS_Zup_cm",
+                "delta_semantics": "world_axis"
+              }
+            }
+          ],
+          "summary": {
+            "added": 0,
+            "removed": 0,
+            "modified": 1,
+            "renamed": 0
+          },
+          "expires_at": "2026-11-25T03:24:06+00:00"
+        },
+        "preview_diff": {
+          "summary": {
+            "added": 0,
+            "removed": 0,
+            "modified": 1,
+            "renamed": 0
+          },
+          "ops": [
+            {
+              "op": "modify",
+              "object_id": "bldg_003",
+              "path": "transform.location_cm",
+              "before": [
+                12000.0,
+                -3400.0,
+                0.0
+              ],
+              "after": [
+                12500.0,
+                -3400.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "warnings": []
+      },
+      "pass": true
+    },
+    {
+      "name": "commit_v1",
+      "path": "/v1/scene/edit/commit",
+      "http_status": 200,
+      "request": {
+        "scene_ref": {
+          "scene_id": "smoke_20261125_111906_0f22",
+          "scene_version": 0,
+          "manifest_sha256": "4acc99617be6b41b39e787febdf38748db6783a15ae0b9e000dd44e7bb06653b"
+        },
+        "intent_id": "intent-786c5034155a",
+        "expected_version": 0,
+        "confirm": true,
+        "run_id": "smoke_20261125_111906_0f22",
+        "command_id": "smoke_20261125_111906_0f22-c2"
+      },
+      "response": {
+        "ok": true,
+        "scene_id": "smoke_20261125_111906_0f22",
+        "previous_version": 0,
+        "new_version": 1,
+        "scene_json_sha256": "57144f7afeebac61f6d9b90cb52b3a983e3e7815f39e361b9ff172a68d2d6f16",
+        "diff_summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 1,
+          "renamed": 0
+        },
+        "readback": "pass",
+        "manifest_sha256": "feb4a0411eeba9395e976f0ccce9a9af5fed57df8b2b9bc00e128a1bf87d47e7",
+        "audit_seq": 6
+      },
+      "pass": true
+    },
+    {
+      "name": "verify_v1",
+      "path": "/v1/scene/verify",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "scene_version": 1
+      },
+      "response": {
+        "ok": true,
+        "readback": "pass",
+        "checks": [
+          {
+            "level": "L1",
+            "pass": true,
+            "code": "E_SCENE_READBACK_MISSING",
+            "detail": "files present"
+          },
+          {
+            "level": "L2",
+            "pass": true,
+            "code": "E_SCENE_READBACK_SCHEMA",
+            "detail": "3 elements, unique=True"
+          },
+          {
+            "level": "L3",
+            "pass": true,
+            "code": "E_SCENE_READBACK_INVARIANT",
+            "detail": "invariants ok"
+          },
+          {
+            "level": "L4",
+            "pass": true,
+            "code": "E_SCENE_READBACK_HASH_MISMATCH",
+            "detail": "hash ok"
+          }
+        ],
+        "assertions": {
+          "elements_conserved": true,
+          "hash_match": true,
+          "frame_consistent": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "versions_v1",
+      "path": "/v1/scene/versions",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22"
+      },
+      "response": {
+        "ok": true,
+        "scene_id": "smoke_20261125_111906_0f22",
+        "current_version": 1,
+        "chain_integrity": "ok",
+        "versions": [
+          {
+            "command_id": "smoke_20261125_111906_0f22-c2",
+            "created_at": "2026-11-25T11:19:06+08:00",
+            "created_by": "llm_edit",
+            "intent_id": "intent-786c5034155a",
+            "n_elements": 3,
+            "parent": 0,
+            "readback": "pass",
+            "scene_json_sha256": "57144f7afeebac61f6d9b90cb52b3a983e3e7815f39e361b9ff172a68d2d6f16",
+            "status": "ok",
+            "summary": {
+              "added": 0,
+              "modified": 1,
+              "removed": 0,
+              "renamed": 0
+            },
+            "version": 1
+          },
+          {
+            "command_id": "smoke_20261125_111906_0f22-c1",
+            "created_at": "2026-11-25T11:19:06+08:00",
+            "created_by": "import",
+            "intent_id": null,
+            "n_elements": 3,
+            "parent": null,
+            "readback": "pass",
+            "scene_json_sha256": "b539618d74522103294d920c80d66eae18f6ac75e4e53736c68c77b4b73183e4",
+            "status": "ok",
+            "summary": {
+              "added": 3
+            },
+            "version": 0
+          }
+        ],
+        "gaps": [],
+        "orphans": [],
+        "deleted": [],
+        "missing": [],
+        "missing_files": [],
+        "parent_missing": []
+      },
+      "pass": true
+    },
+    {
+      "name": "get_bldg_003_after",
+      "path": "/v1/scene/get",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "object_id": "bldg_003"
+      },
+      "response": {
+        "ok": true,
+        "element": {
+          "aliases": [
+            "三号楼"
+          ],
+          "class": "building",
+          "created_in_version": 0,
+          "display_name": "3号楼",
+          "geometry": {
+            "bounds_local_cm": {
+              "min": [
+                -500.0,
+                -300.0,
+                0.0
+              ],
+              "max": [
+                500.0,
+                300.0,
+                1200.0
+              ]
+            },
+            "kind": "mesh"
+          },
+          "last_modified_in_version": 0,
+          "locked": false,
+          "object_id": "bldg_003",
+          "parent_id": null,
+          "properties": {
+            "floors": 3,
+            "height_m": 12
+          },
+          "tags": [
+            "editable",
+            "demo"
+          ],
+          "transform": {
+            "frame": "UE_LHS_Zup_cm",
+            "location_cm": [
+              12500.0,
+              -3400.0,
+              0.0
+            ],
+            "rotation": {
+              "yaw_deg": 0.0,
+              "pitch_deg": 0.0,
+              "roll_deg": 0.0
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "derived": {
+            "bounds_world_cm": {
+              "min": [
+                12000.0,
+                -3700.0,
+                0.0
+              ],
+              "max": [
+                13000.0,
+                -3100.0,
+                1200.0
+              ]
+            },
+            "wgs84_center": {
+              "lat": 39.904505426,
+              "lon": 116.408863776,
+              "alt_abs_m": 43.0
+            },
+            "children_ids": []
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "rollback_to_v0",
+      "path": "/v1/scene/rollback",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "expected_version": 1,
+        "to_version": 0,
+        "confirm": true,
+        "run_id": "smoke_20261125_111906_0f22",
+        "command_id": "smoke_20261125_111906_0f22-c3"
+      },
+      "response": {
+        "ok": true,
+        "new_version": 2,
+        "rollback_of": 0,
+        "readback": "pass",
+        "sha256_equals_target": true,
+        "manifest_sha256": "8d261eb84ac790c5d5dc2bb0130b6046a8a443e62b999fe88e158285b711c62c",
+        "audit_seq": 7
+      },
+      "pass": true
+    },
+    {
+      "name": "undo_rollback",
+      "path": "/v1/scene/undo",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "expected_version": 2,
+        "of_version": 2,
+        "confirm": true,
+        "run_id": "smoke_20261125_111906_0f22",
+        "command_id": "smoke_20261125_111906_0f22-c4"
+      },
+      "response": {
+        "ok": true,
+        "new_version": 3,
+        "undo_of": 2,
+        "restored_sha256": "57144f7afeebac61f6d9b90cb52b3a983e3e7815f39e361b9ff172a68d2d6f16",
+        "readback": "pass",
+        "sha256_equals_target": true
+      },
+      "pass": true
+    },
+    {
+      "name": "verify_v3",
+      "path": "/v1/scene/verify",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "scene_version": 3
+      },
+      "response": {
+        "ok": true,
+        "readback": "pass",
+        "checks": [
+          {
+            "level": "L1",
+            "pass": true,
+            "code": "E_SCENE_READBACK_MISSING",
+            "detail": "files present"
+          },
+          {
+            "level": "L2",
+            "pass": true,
+            "code": "E_SCENE_READBACK_SCHEMA",
+            "detail": "3 elements, unique=True"
+          },
+          {
+            "level": "L3",
+            "pass": true,
+            "code": "E_SCENE_READBACK_INVARIANT",
+            "detail": "invariants ok"
+          },
+          {
+            "level": "L4",
+            "pass": true,
+            "code": "E_SCENE_READBACK_HASH_MISMATCH",
+            "detail": "hash ok"
+          }
+        ],
+        "assertions": {
+          "elements_conserved": true,
+          "hash_match": true,
+          "frame_consistent": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "checkpoint_save",
+      "path": "/v1/scene/checkpoint/save",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "version": 3,
+        "label": "smoke",
+        "run_id": "smoke_20261125_111906_0f22"
+      },
+      "response": {
+        "ok": true,
+        "checkpoint_id": "cp_20261125_111906_a8f1",
+        "scene_json_sha256": "57144f7afeebac61f6d9b90cb52b3a983e3e7815f39e361b9ff172a68d2d6f16"
+      },
+      "pass": true
+    },
+    {
+      "name": "checkpoint_open",
+      "path": "/v1/scene/checkpoint/open",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "expected_version": 3,
+        "checkpoint_id": "cp_20261125_111906_a8f1",
+        "confirm": true,
+        "run_id": "smoke_20261125_111906_0f22",
+        "command_id": "smoke_20261125_111906_0f22-c5"
+      },
+      "response": {
+        "ok": true,
+        "new_version": 4,
+        "opened_from_checkpoint": "cp_20261125_111906_a8f1",
+        "readback": "pass",
+        "sha256_equals_checkpoint": true
+      },
+      "pass": true
+    },
+    {
+      "name": "verify_v4",
+      "path": "/v1/scene/verify",
+      "http_status": 200,
+      "request": {
+        "scene_id": "smoke_20261125_111906_0f22",
+        "scene_version": 4
+      },
+      "response": {
+        "ok": true,
+        "readback": "pass",
+        "checks": [
+          {
+            "level": "L1",
+            "pass": true,
+            "code": "E_SCENE_READBACK_MISSING",
+            "detail": "files present"
+          },
+          {
+            "level": "L2",
+            "pass": true,
+            "code": "E_SCENE_READBACK_SCHEMA",
+            "detail": "3 elements, unique=True"
+          },
+          {
+            "level": "L3",
+            "pass": true,
+            "code": "E_SCENE_READBACK_INVARIANT",
+            "detail": "invariants ok"
+          },
+          {
+            "level": "L4",
+            "pass": true,
+            "code": "E_SCENE_READBACK_HASH_MISMATCH",
+            "detail": "hash ok"
+          }
+        ],
+        "assertions": {
+          "elements_conserved": true,
+          "hash_match": true,
+          "frame_consistent": true
+        }
+      },
+      "pass": true
+    }
+  ],
+  "verdicts": {
+    "v1_scene_sha256": "57144f7afeebac61f6d9b90cb52b3a983e3e7815f39e361b9ff172a68d2d6f16",
+    "rollback_sha_equals": true,
+    "undo_sha_equals": true
+  },
+  "ok": true,
+  "files": [
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/audit/scene_audit_smoke_20261125_111906_0f22.jsonl",
+      "bytes": 1242
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/checkpoints/cp_20261125_111906_a8f1.json",
+      "bytes": 1712
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/manifest.json",
+      "bytes": 2261
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0000/assets_inventory.json",
+      "bytes": 46
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0000/diff_from_parent.json",
+      "bytes": 5
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0000/scene.json",
+      "bytes": 1333
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0001/assets_inventory.json",
+      "bytes": 46
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0001/diff_from_parent.json",
+      "bytes": 587
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0001/scene.json",
+      "bytes": 1333
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0002/assets_inventory.json",
+      "bytes": 46
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0002/diff_from_parent.json",
+      "bytes": 277
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0002/scene.json",
+      "bytes": 1333
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0003/assets_inventory.json",
+      "bytes": 46
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0003/diff_from_parent.json",
+      "bytes": 269
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0003/scene.json",
+      "bytes": 1333
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0004/assets_inventory.json",
+      "bytes": 46
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0004/diff_from_parent.json",
+      "bytes": 347
+    },
+    {
+      "path": "scenes/smoke_20261125_111906_0f22/v0004/scene.json",
+      "bytes": 1333
+    }
+  ],
+  "finished_at": "2026-11-25T03:19:06+00:00",
+  "failures": []
+}

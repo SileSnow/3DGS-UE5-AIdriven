@@ -6,35 +6,48 @@
 对应学长 11-16 拍板的 D6（独立服务 + `v0000` 基线 + 单写者乐观锁 + `manifest_sha256` 回读 + undo/rollback），
 以及 Issue #1 的 10 个 `scene_*` 接口草案。
 
-## 快速开始
+## 一条命令验收（推荐）
 
 ```powershell
-python -m scene_agent.server --root ./scene_agent_data --port 8765
+# 终端 A
+cd dji_ue5_3dgs
+python -m scene_agent.server --root ./scene_agent_data --port 8770
+
+# 终端 B（同一目录）
+python scene_agent/examples/smoke_flow.py --base-url http://127.0.0.1:8770 --root ./scene_agent_data --out scene_agent/results
 ```
 
-另开终端导入示例场景（项目根目录）：
+脚本跑完 15 步（import → plan → commit → verify → rollback → undo → checkpoint），
+全部 PASS 才返回 0，并把请求/响应/回读/文件清单写进 `results/scene_smoke_*.json`。
+判据与验收口径见 [../docs/USAGE_TEST_MANUAL.md](../docs/USAGE_TEST_MANUAL.md) §2.4。
+
+## 快速开始（手工逐步）
 
 ```powershell
-curl.exe -s -X POST http://127.0.0.1:8765/v1/scene/import `
+cd dji_ue5_3dgs
+python -m scene_agent.server --root ./scene_agent_data --port 8770
+```
+
+端口 8765 与仿真 Agent 默认端口冲突，所以这里用 8770。
+另开终端导入示例场景（同一目录）：
+
+```powershell
+curl.exe -s -X POST http://127.0.0.1:8770/v1/scene/import `
   -H "Content-Type: application/json" `
-  --data-binary "@dji_ue5_3dgs/scene_agent/examples/scene_import_demo.json"
+  --data-binary "@scene_agent/examples/scene_import_demo.json"
 ```
 
 示例已带一次性 `run_id` / `command_id`，可直接导入。然后 dry-run 一条自然语言指令：
 
 ```powershell
-curl.exe -s -X POST http://127.0.0.1:8765/v1/scene/edit/plan `
-  -H "Content-Type: application/json" `
-  -d '{\"scene_id\":\"campus_demo\",\"utterance\":\"把3号楼往东移5米\"}'
+$body = @{ scene_id = 'campus_demo'; utterance = '把3号楼往东移5米' } | ConvertTo-Json
+Invoke-RestMethod -Uri http://127.0.0.1:8770/v1/scene/edit/plan -Method Post `
+  -ContentType 'application/json; charset=utf-8' `
+  -Body ([Text.Encoding]::UTF8.GetBytes($body))
 ```
 
-返回的 `intent_id` + `intent.scene_ref` 用于提交（`confirm=true` 必填）：
-
-```powershell
-curl.exe -s -X POST http://127.0.0.1:8765/v1/scene/edit/commit `
-  -H "Content-Type: application/json" `
-  -d '{\"scene_ref\":{\"scene_id\":\"campus_demo\",\"scene_version\":0,\"manifest_sha256\":\"<load 返回值>\"},\"intent_id\":\"<plan 返回值>\",\"expected_version\":0,\"confirm\":true,\"run_id\":\"r2\",\"command_id\":\"c2\"}'
-```
+返回的 `intent_id` + `intent.scene_ref` 用于提交（`confirm=true` 必填）；
+完整 PowerShell 提交示例见 [手册 §2.5](../docs/USAGE_TEST_MANUAL.md)，或直接跑 `smoke_flow.py`。
 
 ## 接口（12 个路由，其中 10 个来自 Issue #1）
 
@@ -81,7 +94,8 @@ curl.exe -s -X POST http://127.0.0.1:8765/v1/scene/edit/commit `
 ## 测试
 
 ```powershell
-python -m unittest discover -s dji_ue5_3dgs/scene_agent/tests -v
+python -m unittest discover -s scene_agent/tests -v          # 22 tests
+python scene_agent/examples/smoke_flow.py --base-url http://127.0.0.1:8770 --root ./scene_agent_data --out scene_agent/results
 ```
 
 覆盖：导入/加载、plan/commit、回读 L1–L4、冲突、confirm、许可证、splat 只读、锁定、no-op、
