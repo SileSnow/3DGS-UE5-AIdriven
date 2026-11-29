@@ -76,6 +76,16 @@
   已有快速缓解手段：对 PLY 做 `z < −0.5 m` 裁剪（4.83% splat，见 `data/trained/mission_v3_gsplat/run1/gaussians_v6_culled.ply`）；
 - 场景“白模 + 棋盘/格纹贴图”（`capture/scripts/synth_common.py`、`report/scene_v3/scene_detail_v3.py`）在掠射角下会产生摩尔纹和歧义匹配，是浮空物的**放大因素**，不是主因。
 
+## F. Linux / RTX 5080 远程环境（共享服务器）
+
+1. **环境基线**：Ubuntu 22.04、RTX 5080 16 GB（Blackwell，sm_120）、驱动 580.95.05、CUDA 13.0；Miniconda + Python 3.11.18。
+2. **torch 必须是 cu128 及以上**：旧 wheel 不含 sm_120 kernel，运行时报 `no kernel image is available for execution on the device`。实测 `pip install torch==2.11.0+cu128` 可用；装完先验证 `python -c "import torch; print(torch.cuda.get_device_capability())"` 输出 `(12, 0)`，再看 `torch.cuda.is_available()`。
+3. **nvcc 不在 PATH**：系统级 nvcc 已安装但 shell 找不到（不在 PATH）；`conda install -c nvidia cuda-toolkit=12.8` 后 env 内 `nvcc 12.8.93` 可用。JIT 编译前先 `export CUDA_HOME=$CONDA_PREFIX`、`which nvcc` 确认走的是 env 内版本。
+4. **gsplat 1.5.3 首次调用 JIT 编译约 75 s**（arch=sm_120），之后渲染约 1.5 ms/帧；编译需要 nvcc + CUDA 头文件，首次慢不是卡死，别中断或反复重试。
+5. **传数据要校验**：用 `tar.gz` + `scp` 经 `ProxyJump` 上传；压缩包与解压后各算一次 `sha256sum` 并比对，不一致直接重传。
+6. **训练脚本依赖**：[`pipeline/03_train_3dgs.py`](../pipeline/03_train_3dgs.py) 在 Linux 需额外装 `opencv-python-headless`、`scipy`、`plyfile`；无显示环境不要装 `opencv-python`（会拉 GUI 依赖）。
+7. **指标口径**：`val=0` 时 `metrics.json` 的 `val_psnr` 实际是训练集指标；只有存在独立 `val/`（含 `metadata_val.json`）时才是 held-out PSNR，引用数字时必须注明是训练集还是 held-out。
+
 ---
 
 *发现新问题：优先在 `llm_drone/spec` + 测试中落规则（Phase-1），Phase-0 问题记录到本文件与 `pipeline/RESULTS.md`。*
